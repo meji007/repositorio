@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Videoteca Escolar · Presentación</title>
+<link href="style.css" rel="stylesheet">
+<script>
+/* Telón rojo del escenario */
+(function(){
+  const K='telon',de=document.documentElement;
+  let go=false;try{if(sessionStorage.getItem(K)){sessionStorage.removeItem(K);go=true}}catch(_){}
+  if(go)de.classList.add('tin');
+  const mk=()=>{const t=document.createElement('div');t.className='telon';t.innerHTML='<i></i><i></i>';document.body.appendChild(t);return t};
+  document.addEventListener('DOMContentLoaded',()=>{
+    const t=mk();t.classList.add('idle','pel');
+    if(go){t.classList.add('shut');de.classList.remove('tin');
+      requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.remove('shut')))}
+  });
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');
+    if(!a||a.target||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;
+    const u=new URL(a.href,location.href);
+    if(u.protocol!==location.protocol||u.host!==location.host||u.pathname===location.pathname)return;
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    e.preventDefault();
+    const t=document.querySelector('.telon.idle')||mk();
+    t.classList.remove('idle');t.classList.add('closing');void t.offsetWidth;t.classList.add('shut');
+    setTimeout(()=>{try{sessionStorage.setItem(K,1)}catch(_){}location.href=a.href},1500);
+  });
+  addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+})();
+</script>
+<style>
+body.intro::after{display:none}
+body.intro{animation:pgFade .9s ease both}
+.stage{min-height:calc(100vh - 170px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;padding:2rem 1rem;position:relative;text-align:center;
+ background:radial-gradient(45% 55% at 50% 45%,#f2b63229,transparent 72%)}
+.pre{color:#cbbfae;letter-spacing:.5em;font-size:.8rem;text-transform:uppercase;opacity:0;animation:up 1s .5s forwards}
+.t{font-family:Georgia,serif;font-size:clamp(2.2rem,8vw,5rem);margin:0;background:linear-gradient(90deg,#fff,#f2b632 50%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;animation:rev 1.8s 1s forwards}
+@keyframes rev{from{opacity:0;letter-spacing:.6em;filter:blur(12px)}to{opacity:1;letter-spacing:.06em;filter:blur(0)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.enter{opacity:0;animation:up 1s 2.2s forwards;display:inline-block;padding:.9rem 2.2rem;border-radius:40px;background:linear-gradient(135deg,#f6c453,#e0382f);color:#fff;font-weight:800;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 30px #e0382f66;transition:.2s}
+.enter:hover{transform:scale(1.06)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body class="intro">
+<main class="stage" style="max-width:none;padding:2rem 1rem">
+  <div class="pre">Presenta</div>
+  <h1 class="t">Videoteca Escolar</h1>
+  <a class="enter" href="repositorio.html">▶ Entrar a la videoteca</a>
+</main>
+<footer class="foot"><div class="foot-line"></div><span>Un proyecto de</span><b>Franco Renato Zea Magaña</b><em>5to · Cómputo</em><small>Dirección · Programación · Diseño &nbsp;|&nbsp; HTML · CSS · JavaScript</small></footer>
+</body>
+</html>
